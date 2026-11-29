@@ -1,0 +1,18 @@
+--- 11/10
+* Spring method without bending energy formed minor kinks when nudging a straight line path on a bumpy (sinusoidal noise) double well
+* When initiailizing on a curved path away from the underlaying saddle point, formed extremely sharp "doubling back" kinks which obviously increase path energy by artificially increasing lengths to pull it into local wells
+* Corrected with a small bending energy term as per Claude suggestion, which removes kinks, and if small enough, does not artificially smooth path
+    ** worth noting that convergence times are much slower, but result seems more accurate.
+
+TODO:
+* Calculate total energy as path integral each iteration, and see how optimized each method actually becomes
+
+--- 11/11 Morning Ideas
+* (from a while ago): Use sliding window Kabsch algorithm along the sequence to identify preserved sub-structures between initial and final structures
+* Use Keenan Crane repulsive curves on rigid sections identified by sliding window Kabsch to try and unfold protein
+    * Big Idea: Use repulsive curves to unfold both initial and final state, and then use that as finite energy (unhindered stericly) initial path
+    * Then run the zoo of path energy minimization / likelihood maximization techniques at this.
+
+11/12
+* Thinking about perturbations as loops, and doubling, or at least increasing dimension to "travel around" singularities.
+    * Just realized that extra path length (in state space) is necessarily changed, possibly arbitrarily largely (to "unhook" from a big hindrance), not sure how to account for that.
