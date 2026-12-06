@@ -1,19 +1,22 @@
+import sys
+
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as anim
-from .modules.potentials import Potential, double_well, sinusoids, isq_singularity
-from .modules.landscape import Landscape, squished_mesh, trimmed_levels
-from . import constants as cnst
+from modules.potentials import Potential, double_well, sinusoids, isq_singularity
+from modules.landscape import Landscape, squished_mesh, trimmed_levels
+from modules import constants as cnst
 
-from .modules.path_minimizers import gpt_update, string_step
-from .modules.euler_mauryama import langevin_integrate, make_ball_state, transition_paths
+from modules.path_minimizers import gpt_update, string_step
+from modules.euler_mauryama import langevin_integrate, make_ball_state, transition_paths
 
-FRAMES = 10000
-FPS = 500
+FRAMES = 500
+FPS = 50
+
+DIMENSION = 2
 
 DIMENSION = 2
 
-DIMENSION = 2
 WELL_SHIFT = np.array([1, 1.5])
 WELL_STRETCH = np.array([2, 0.4])
 
@@ -77,7 +80,7 @@ print(langevin_transition_paths.shape)
 animation (From ChatGPT)
 """
 
-def animate_neb(paths=None, frames=FRAMES, interval=1000//FPS, minimizer = gpt_update):
+def animate_neb(paths=None, frames=FRAMES, interval=1000//FPS, minimizer = gpt_update, filename = None):
     if paths is None:
         paths = [INITIAL_PATH]
     elif isinstance(paths, np.ndarray) and paths.ndim == 2:
@@ -143,8 +146,16 @@ def animate_neb(paths=None, frames=FRAMES, interval=1000//FPS, minimizer = gpt_u
         repeat=False
     )
 
+    if filename:
+        writer = anim.FFMpegWriter(fps=1000//interval)
+        animation.save(filename, writer=writer)
+
     plt.show()
     return animation
 
 # ani = animate_neb([INITIAL_PATH_DOWN,INITIAL_PATH,INITIAL_PATH_UP])
-ani1 = animate_neb([INITIAL_PATH_DOWN,INITIAL_PATH,INITIAL_PATH_UP], minimizer=string_step)
+if __name__ == "__main__":
+    filename = sys.argv[1] if len(sys.argv) > 1 else None
+    ani1 = animate_neb([INITIAL_PATH_DOWN,INITIAL_PATH,INITIAL_PATH_UP], minimizer=string_step, filename=filename)
+        
+

@@ -1,6 +1,6 @@
 #Chatgpt rewrote to use central difference and have no ideal spring length which coerces total path length
 import numpy as np
-from ..constants import SPRING_CONSTANT, BENDING_CONSTANT, DELTA
+from .constants import SPRING_CONSTANT, BENDING_CONSTANT, DELTA
 def _get_tangents_henkelman_chatgpt(path, energies):
     dminus = path[:, 1:-1] - path[:, :-2]
     dplus = path[:, 2:] - path[:, 1:-1]
